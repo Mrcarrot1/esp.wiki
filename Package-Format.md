@@ -52,7 +52,7 @@ A URL from which to download an updated version of this file, in case the packag
 The URL from which to clone the package repository(specific to Git packages).
 
 # `BUILD_COMMANDS`
-The bash commands to run to build the package. These should include the necessary steps to compile the binary(if applicable) and are not required, as a build may not be necessary for all packages(for example those that are shell scripts). Commands will by default be run at `~/.cache/esp/pkg/<package name>`, which is the location in which esp clones the package repository. Commands are not run in the same shell session. Some built-in esp commands exist, which will be documented soon.
+The bash commands to run to build the package. These should include the necessary steps to compile the binary(if applicable) and are not required, as a build may not be necessary for all packages(for example those that are shell scripts). Commands will by default be run at `~/.cache/esp/pkg/<package name>`, which is the location in which esp clones the package repository. Commands are not run in the same shell session. Some [built-in esp commands and variables](esp-Built-in-Build-and-Install-Commands-and-Variables) exist.
 
 # `INSTALL_COMMANDS`
 The bash commands to run to install the package. These will be run after the build commands(if applicable) and should contain the steps necessary to install the package to its final location. Commands do not have root access by default and must be prefixed with `sudo` to gain it.
