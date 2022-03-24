@@ -2,27 +2,32 @@ The esp package format is fairly simple and is based on [KON](https://github.com
 
 An example package(taken from esp-latest.esp):
 ```
-
 //esp rolling-alpha
 //Information for esp package manager.
 ESP_PACKAGE
 {
     name = esp
     description = esp package manager.
-    type = Git
+    type = Git //Can be Git, Tarball, or Other
     version = rolling-alpha
     cloneURL = https://github.com/Mrcarrot1/esp.git
     updateURL = https://raw.githubusercontent.com/Mrcarrot1/esp/main/esp-latest.esp
-    INSTALL_COMMANDS
+    BUILD_COMMANDS
     [
         make -j $THREADS
+    ]
+    INSTALL_COMMANDS
+    [
         sudo make install-esp
-        echo -e 'An updated version of esp has been installed to a temporary location.\nPlease run esp-update as root to install it.'
+        esp alert An updated version of esp has been installed to a temporary location.
+        esp alert Please run esp-update as root to install it.
     ]
     UNINSTALL_COMMANDS
     [
         esp no-yes Are you sure? Continuing will remove esp.
-        echo -e 'esp is not able to uninstall itself.\nRun esp-uninstall as root to remove it.'
+        esp uninstall *
+        esp alert esp is not able to uninstall itself.
+        esp alert Run esp-uninstall as root to remove it.
     ]
 }
 ```
@@ -46,8 +51,11 @@ A URL from which to download an updated version of this file, in case the packag
 # `cloneURL`
 The URL from which to clone the package repository(specific to Git packages).
 
+# `BUILD_COMMANDS`
+The bash commands to run to build the package. These should include the necessary steps to compile the binary(if applicable) and are not required, as a build may not be necessary for all packages(for example those that are shell scripts). Commands will by default be run at `~/.cache/esp/pkg/<package name>`, which is the location in which esp clones the package repository. Commands are not run in the same shell session. Some built-in esp commands exist, which will be documented soon.
+
 # `INSTALL_COMMANDS`
-The bash commands to run to build and install the package. These should include the necessary steps to compile the binary and end with the process of installing package files to the necessary locations. Commands will by default be run at `~/.cache/esp/pkg/<package name>`, which is the location in which ESP clones the package repository. Commands are not run in the same shell session. Some built-in esp commands exist, which will be documented soon. Commands do not have root access by default and must be prefixed with `sudo` to gain it.
+The bash commands to run to install the package. These will be run after the build commands(if applicable) and should contain the steps necessary to install the package to its final location. Commands do not have root access by default and must be prefixed with `sudo` to gain it.
 
 # `UNINSTALL_COMMANDS`
 The bash commands to run to uninstall the package. These should remove any package files in protected system directories such as `/usr/bin` and `/usr/local`. They are by default run at the directory esp is started from. Commands do not have root access by default and must be prefixed with `sudo` to gain it.
