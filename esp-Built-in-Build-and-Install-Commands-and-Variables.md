@@ -3,7 +3,7 @@ esp contains a number of built-in commands that are used for building and/or ins
 # Commands
 esp built-in commands facilitate certain actions which are not easy to run in a single-line bash command. They can be run by placing `esp <command> [parameters]` in the build or install commands array. They do not exist as subcommands of the `esp` shell command.
 ### `no-yes`
-The `no-yes` command, along with the `yes-no` command, provides a simple way for package maintainers to ask for user confirmation. `no-yes` prints out the specified message, followed by a space and a `[y/N]` prompt, which takes a negative response as the default. Usage: `esp no-yes [message...]`. A negative response halts the build or install process.
+The `no-yes` command, along with the `yes-no` command, provides a simple way for package maintainers to ask for user confirmation. `no-yes` prints out the specified message, followed by a space and a `[y/N]` prompt, which takes a negative response as the default. Usage: `esp no-yes [message...]`. A negative response terminates the build or install process.
 
 ### `yes-no`
 The `yes-no` command is similar to the  `no-yes` command, except that it instead prints out a `[Y/n]` prompt, which takes a positive response as the default. Usage: `esp yes-no [message...]`.
