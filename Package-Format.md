@@ -43,7 +43,7 @@ The package's human-readable description. Preferably a single sentence that does
 The type of package. Currently the only supported package type is `Git`, but more will be coming in the future.
 
 # `version`
-The package version. Supported values are `rolling` or a three-part version number(e.g. 1.0.2), optionally followed by `-<prerelease label>`. In determining which version of a package is newer, reverse alphabetical sorting of prerelease labels will be used.
+The package version. Supported values are `rolling` or a three-part version number(e.g. 1.0.2), optionally followed by `-<prerelease label>`. In determining which version of a package is newer, reverse alphabetical sorting of prerelease labels will be used. Rolling-release versions will always install on top of other versions.
 
 # `updateURL`
 A URL from which to download an updated version of this file, in case the package's install process changes.
