@@ -10,8 +10,8 @@ ESP_PACKAGE
     description = esp package manager.
     type = Git //Can be Git, Tarball, or Other
     version = rolling-alpha
-    cloneURL = https://github.com/Mrcarrot1/esp.git
-    updateURL = https://raw.githubusercontent.com/Mrcarrot1/esp/main/esp-latest.esp
+    cloneURL = https:\//github.com/Mrcarrot1/esp.git
+    updateURL = https:\//raw.githubusercontent.com/Mrcarrot1/esp/main/esp-latest.esp
     BUILD_COMMANDS
     [
         make -j $THREADS
